@@ -30,6 +30,24 @@
     <script>
       new WOW().init();
     </script>
+    <style>
+      /* Add custom CSS for mobile menu */
+      .navbar-open .navbar-line:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+      .navbar-open .navbar-line:nth-child(2) {
+        opacity: 0;
+      }
+      .navbar-open .navbar-line:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+      }
+      .navbar-line {
+        transition: all 0.3s ease;
+      }
+      #navbarCollapse {
+        transition: all 0.3s ease;
+      }
+    </style>
   </head>
 
   <body>
@@ -49,26 +67,29 @@
         <div>
           <button
             id="navbarToggler"
-            class="absolute right-4 top-1/2 block -translate-y-1/2 rounded-lg px-3 py-[6px] ring-primary focus:ring-2 lg:hidden"
+            class="absolute right-4 top-1/2 block -translate-y-1/2 rounded-lg px-3 py-[6px] ring-primary focus:ring-2 lg:hidden z-50"
+            aria-label="Toggle menu"
+            onclick="toggleNavbar()"
           >
             <span
-              class="relative my-[6px] block h-[2px] w-[30px] bg-white"
+              class="navbar-line relative my-[6px] block h-[2px] w-[30px] bg-white"
             ></span>
             <span
-              class="relative my-[6px] block h-[2px] w-[30px] bg-white"
+              class="navbar-line relative my-[6px] block h-[2px] w-[30px] bg-white"
             ></span>
             <span
-              class="relative my-[6px] block h-[2px] w-[30px] bg-white"
+              class="navbar-line relative my-[6px] block h-[2px] w-[30px] bg-white"
             ></span>
           </button>
           <nav
             id="navbarCollapse"
             class="absolute right-4 top-full hidden w-full max-w-[250px] rounded-lg bg-white py-5 shadow-lg dark:bg-dark-2 lg:static lg:block lg:w-full lg:max-w-full lg:bg-transparent lg:px-4 lg:py-0 lg:shadow-none dark:lg:bg-transparent xl:px-6"
           >
-            <ul class="blcok lg:flex 2xl:ml-20">
+            <ul class="block lg:flex 2xl:ml-20">
               <li class="group relative">
                 <a
                   href="#home"
+                  onclick="closeNavbar()"
                   class="ud-menu-scroll mx-8 flex py-2 text-base font-medium text-dark group-hover:text-primary dark:text-white lg:mr-0 lg:inline-flex lg:px-0 lg:py-6 lg:text-white lg:group-hover:text-white lg:group-hover:opacity-70"
                 >
                   Home
@@ -77,6 +98,7 @@
               <li class="group relative">
                 <a
                   href="#features"
+                  onclick="closeNavbar()"
                   class="ud-menu-scroll mx-8 flex py-2 text-base font-medium text-dark group-hover:text-primary dark:text-white lg:ml-7 lg:mr-0 lg:inline-flex lg:px-0 lg:py-6 lg:text-white lg:group-hover:text-white lg:group-hover:opacity-70 xl:ml-10"
                 >
                   Features
@@ -85,19 +107,12 @@
               <li class="group relative">
                 <a
                   href="#pricing"
+                  onclick="closeNavbar()"
                   class="ud-menu-scroll mx-8 flex py-2 text-base font-medium text-dark group-hover:text-primary dark:text-white lg:ml-7 lg:mr-0 lg:inline-flex lg:px-0 lg:py-6 lg:text-white lg:group-hover:text-white lg:group-hover:opacity-70 xl:ml-10"
                 >
                   Pricing
                 </a>
               </li>
-              <!-- <li class="group relative">
-                <a
-                  href="#testimonials"
-                  class="ud-menu-scroll mx-8 flex py-2 text-base font-medium text-dark group-hover:text-primary dark:text-white lg:ml-7 lg:mr-0 lg:inline-flex lg:px-0 lg:py-6 lg:text-white lg:group-hover:text-white lg:group-hover:opacity-70 xl:ml-10"
-                >
-                  Testimonials
-                </a>
-              </li> -->
             </ul>
           </nav>
         </div>
@@ -181,12 +196,6 @@
             >
               Get Demo
             </a>
-            <!-- <a
-              href="/dashboard"
-              class="signUpBtn rounded-md bg-white bg-opacity-20 px-6 py-2 text-base font-medium text-white duration-300 ease-in-out hover:bg-opacity-100 hover:text-dark"
-            >
-              Login
-            </a> -->
           </div>
         </div>
       </div>
@@ -194,7 +203,6 @@
   </div>
 </div>
 <!-- ====== Navbar Section End -->
-
     <!-- ====== Hero Section Start -->
     <div
       id="home"
@@ -1613,7 +1621,7 @@
                     class="mb-4 sm:mb-8 sm:h-[400px] md:h-[540px] lg:h-[400px] xl:h-[500px]"
                   >
                     <img
-                      src="{% static 'about/whatsapp-dashboard.jpg' %}"
+                      src="https://www.perpex.org/static/about/about-image-01.jpg"
                       alt="Supersent Dashboard"
                       class="h-full w-full object-cover object-center rounded-lg"
                     />
@@ -1625,7 +1633,7 @@
                     class="mb-4 sm:mb-8 sm:h-[220px] md:h-[346px] lg:mb-4 lg:h-[225px] xl:mb-8 xl:h-[310px]"
                   >
                     <img
-                      src="{% static 'about/ai-conversation.jpg' %}"
+                      src="https://www.perpex.org/static/about/about-image-02.jpg"
                       alt="AI Conversation Example"
                       class="h-full w-full object-cover object-center rounded-lg"
                     />
